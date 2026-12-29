@@ -5,7 +5,7 @@ export default function PageText({ children }: { children: string }) {
   return (
     <ReactMarkdown
       components={{
-        h2: ({ children }) => <h2 className={"h4 fw-bold mt-5 mb-3"}>{children}</h2>,
+        h2: ({ children }) => <h2 className={"headline h4 mt-5 mb-3"}>{children}</h2>,
         li: ({ children }) => <li className={"py-1"}>{children}</li>,
       }}
     >

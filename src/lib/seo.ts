@@ -1,8 +1,8 @@
 /** What search results, link previews, and browser tabs say about the app. */
 const site = {
-  url: "https://fakerspotter.dennise.me",
-  name: "Faker Spotter",
-  title: "Faker Spotter: Learn to Spot Fake News",
+  url: "https://misprint.dennise.me",
+  name: "Misprint",
+  title: "Misprint: Learn to Spot Fake News",
   description: "Learn how to spot fake news and protect yourself online by playing through three escape rooms.",
   preview: "Learn to spot fake news in three escape rooms",
 };

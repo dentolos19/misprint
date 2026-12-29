@@ -1,16 +1,8 @@
-A cyberwellness digital toolkit for learning how to protect yourself from fake news!
+Misprint is a game about spotting fake news. You practice telling facts from opinions, finding the made-up headline, and checking a story before you believe it. Mistakes only cost points here, so it is a safe place to be wrong.
 
-We teach players by making them learn from their mistakes and through trial-and-error. This project was made for the National Cyberwellness Advocacy Challenge (NCAC) 2021. Our goal is to create a game that not only entertains but also educates players on identifying fake news. Through our game, players will learn how to protect themselves from online threats such as fake news. We believe that by raising awareness and educating people on cyberwellness, we can create a safer and more secure online environment for everyone.
+It started as Faker Spotter, a toolkit that a secondary school cyberwellness team built for the National Cyberwellness Advocacy Challenge 2021, where it won a Silver award. The rooms, questions, and awards are still theirs.
 
-## Research Materials
-
-- [Google News](https://news.google.com)
-- [Examples of Viral Fake News](https://libguides.valenciacollege.edu/c.php?g=612299&p=4251645)
-- [50 Examples of Fact and Opinion statements](https://englishbix.com/examples-of-fact-and-opinion-statement)
-- [Quiz: Can you spot the fake news headline?](https://this.deakin.edu.au/society/quiz-can-you-spot-the-fake-news-headline)
-- [30 Fake Viral Photos People Believed Were Real](https://boredpanda.com/fake-news-photos-viral-photoshop)
-
-## Cyberwellness Team (2021)
+## The 2021 Team
 
 - **3G** Amanda (Brooksian News Champion)
 - **3I** Syabil
@@ -19,4 +11,12 @@ We teach players by making them learn from their mistakes and through trial-and-
 - **3E** Aqilah
 - **3D** Mirza
 
-Source code hosted at [GitHub](https://github.com/dentolos19/fakerspotter).
+## Research Materials
+
+- [Google News](https://news.google.com)
+- [Examples of Viral Fake News](https://libguides.valenciacollege.edu/c.php?g=612299&p=4251645)
+- [50 Examples of Fact and Opinion Statements](https://englishbix.com/examples-of-fact-and-opinion-statement)
+- [Quiz: Can You Spot the Fake News Headline?](https://this.deakin.edu.au/society/quiz-can-you-spot-the-fake-news-headline)
+- [30 Fake Viral Photos People Believed Were Real](https://boredpanda.com/fake-news-photos-viral-photoshop)
+
+The source code is on [GitHub](https://github.com/dentolos19/misprint).

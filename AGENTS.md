@@ -1,6 +1,6 @@
 # Agent Instructions
 
-Faker Spotter is a cyberwellness toolkit that teaches students to identify fake news through a three-room quiz game. It was built for the National Cyberwellness Advocacy Challenge 2021 and runs as a Cloudflare Worker.
+Misprint is a browser game that teaches people to spot fake news in three escape rooms. It started as Faker Spotter, an entry for the National Cyberwellness Advocacy Challenge 2021, and runs as a Cloudflare Worker. See [0007](docs/decisions/0007-misprint-rebrand.md).
 
 ## Commands
 
@@ -14,6 +14,7 @@ Faker Spotter is a cyberwellness toolkit that teaches students to identify fake 
 - Pushing to `main` deploys production.
 - Keep React Bootstrap instead of migrating to shadcn/ui and Tailwind CSS. See [0005](docs/decisions/0005-tanstack-start.md).
 - Keep the `localStorage` keys in [`src/lib/settings.ts`](src/lib/settings.ts), or players lose their progress.
+- Keep the 2021 questions, award names, and team credits.
 - Follow the content rules in [Local Development](docs/guides/development.md#content) when changing questions.
 
 ## Documentation

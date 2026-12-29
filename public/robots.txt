@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://fakerspotter.dennise.me/sitemap.xml
+Sitemap: https://misprint.dennise.me/sitemap.xml

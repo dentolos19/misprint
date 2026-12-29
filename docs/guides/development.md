@@ -8,5 +8,7 @@
 
 - Questions are in `public/database/`, and page text is in `public/assets/`.
 - Word Room 1 facts so they stay true over time, and check them against a reliable source. Avoid current office holders and records.
-- Every item in `news.json` needs an `imageAlt` that describes the photo without giving away the answer. Add an `explanation` only when a fact check or official source supports it.
+- Every item in `news.json` needs an `imageAlt` that describes the photo, a `publisher`, and the `proof` that the story gives. None of them may call the story real or fake. Support the `explanation` with a fact check or an official source.
+- Every set in `headlines-multiple.json` has three headlines, and `fake` repeats the made-up one exactly.
+- The home page asks `FIRST_QUESTION` in [`src/lib/questions.ts`](../../src/lib/questions.ts), which must also be in `statements.json`.
 - A room in progress is stored by the text of its questions, so changing a question that a player has seen starts that room again.

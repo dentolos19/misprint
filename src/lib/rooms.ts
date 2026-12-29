@@ -1,10 +1,10 @@
-import { generateRandom, pickRandom } from "#/lib/utils";
+import { pickRandom } from "#/lib/utils";
 
 export type RoomNumber = 1 | 2 | 3;
 
 export type RoomRules = {
-  /** The most points a wrong answer can cost. */
-  maxPenalty: number;
+  /** The points that a wrong answer costs. */
+  penalty: number;
   points: number;
   questions: number;
 };
@@ -12,20 +12,35 @@ export type RoomRules = {
 export type RoomDetails = RoomRules & {
   name: string;
   number: RoomNumber;
-  title: string;
+  /** What the player does in the room. */
+  summary: string;
 };
 
 export const ROOMS: Record<RoomNumber, RoomDetails> = {
   1: {
-    maxPenalty: 60,
     name: "Fact or Opinion",
     number: 1,
+    penalty: 30,
     points: 300,
     questions: 10,
-    title: "Is it a fact or an opinion?",
+    summary: "Tell what can be proven from what someone thinks.",
   },
-  2: { maxPenalty: 40, name: "Fake Headlines", number: 2, points: 200, questions: 5, title: "Spot the fake headline!" },
-  3: { maxPenalty: 100, name: "Fake News", number: 3, points: 500, questions: 5, title: "Spot the fake news!" },
+  2: {
+    name: "Fake Headlines",
+    number: 2,
+    penalty: 20,
+    points: 200,
+    questions: 5,
+    summary: "Catch the headlines that never happened.",
+  },
+  3: {
+    name: "Fake News",
+    number: 3,
+    penalty: 50,
+    points: 500,
+    questions: 5,
+    summary: "Check who published a story and what proof it gives.",
+  },
 };
 
 /** One attempt at a room. `result` is set from an answer until the next question. */
@@ -44,7 +59,7 @@ export type RoomState<Question> = {
 /** A room ends once enough answers are correct or its points fall below 100. The points left join the total score. */
 export function scoreAnswer(rules: RoomRules, room: { count: number; points: number }, correct: boolean) {
   const count = correct ? room.count + 1 : room.count;
-  const points = correct ? room.points : room.points - generateRandom(0, rules.maxPenalty);
+  const points = correct ? room.points : room.points - rules.penalty;
   return { count, points, finished: count >= rules.questions || points < 100 };
 }
 
@@ -65,11 +80,19 @@ export function answerQuestion<Question>(
   return { ...room, ...scored, missed, result: { correct, lost: room.points - scored.points } };
 }
 
-/** Moves on to a question that has not been shown. When all have been, any but the current one can return. */
-export function nextQuestion<Question>(room: RoomState<Question>, questions: Question[]): RoomState<Question> {
+/**
+ * Moves on to a question that has not been shown. When all have been, any but the current one can return. A room with
+ * several kinds of questions takes turns between them for as long as it can.
+ */
+export function nextQuestion<Question>(
+  room: RoomState<Question>,
+  questions: Question[],
+  kindOf: (question: Question) => unknown = () => undefined,
+): RoomState<Question> {
   const unseen = questions.filter((question) => !room.seen.includes(question));
+  const otherKind = unseen.filter((question) => kindOf(question) !== kindOf(room.question));
   const others = questions.filter((question) => question !== room.question);
-  const question = pickRandom([unseen, others].find((list) => list.length > 0) ?? questions);
+  const question = pickRandom([otherKind, unseen, others].find((list) => list.length > 0) ?? questions);
   const seen = unseen.length > 0 ? [...room.seen, question] : [question];
   return { ...room, question, result: undefined, seen };
 }
@@ -110,6 +133,6 @@ export function restoreRoom<Question>(
   if (question === undefined || !known(seen) || !known(missed)) return;
 
   const { correct, lost } = (saved.result ?? {}) as { correct?: unknown; lost?: unknown };
-  const result = typeof correct === "boolean" && isWhole(lost, 0, rules.maxPenalty) ? { correct, lost } : undefined;
+  const result = typeof correct === "boolean" && isWhole(lost, 0, rules.penalty) ? { correct, lost } : undefined;
   return { count: saved.count, finished: false, missed, points: saved.points, question, result, seen };
 }

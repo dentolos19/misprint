@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 
 import StatusPage from "#/components/status-page";
-import { resumeStep } from "#/lib/progress";
+import { nextStep } from "#/lib/progress";
 
 /** Shown when a page cannot be played now. It leads to where the player should be instead. */
 export default function RoomClosed({ title, children }: { title: string; children: React.ReactNode }) {
-  const step = resumeStep();
+  const step = nextStep();
 
   return (
     <StatusPage

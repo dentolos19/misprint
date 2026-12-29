@@ -14,3 +14,6 @@ export function awardFor(score: number) {
 export function nextAwardFor(score: number) {
   return AWARDS.filter((award) => score < award.minimum).pop();
 }
+
+/** Where the crown sits in an award image, as parts of its width. The title is drawn below it. */
+export const CROWN = { height: 0.484, left: 0.132, top: 0.137, width: 0.737 };

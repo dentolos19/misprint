@@ -9,7 +9,7 @@ import { publicHead } from "#/lib/seo";
 
 export const Route = createFileRoute("/about")({
   component: Page,
-  head: () => publicHead("/about", "About", "Who made Faker Spotter, and why spotting fake news is worth practicing."),
+  head: () => publicHead("/about", "About", "Who made Misprint, and why spotting fake news is worth practicing."),
 });
 
 function Page() {
@@ -19,7 +19,7 @@ function Page() {
 
   return (
     <main>
-      <h1 className={"fw-bold mb-3"}>About</h1>
+      <h1 className={"headline mb-3"}>About</h1>
       <PageText>{text}</PageText>
       <div className={"mt-4"}>
         <Link className={"btn btn-outline-secondary"} to={"/"} activeOptions={{ exact: true }}>

@@ -14,4 +14,4 @@ Leave out passwords, keys, and other people's data. If you found an exposed key,
 
 ## Supported Versions
 
-Only the version running on `fakerspotter.dennise.me` receives security fixes.
+Only the version running on `misprint.dennise.me` receives security fixes.

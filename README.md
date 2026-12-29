@@ -1,17 +1,20 @@
-<img alt="Faker Spotter" src="banner.png">
+<img alt="Misprint" src="banner.png">
 
 ---
 
-Faker Spotter is an interactive toolkit that teaches students how to identify fake news and protect themselves from misinformation online. A secondary school cyberwellness team built it for the National Cyberwellness Advocacy Challenge 2021, where it won a Silver award.
+Misprint is a browser game about spotting fake news. You tell facts from opinions, find the made-up headline, and check a story before you believe it.
+
+It started as Faker Spotter, a toolkit that a secondary school cyberwellness team built for the National Cyberwellness Advocacy Challenge 2021, where it won a Silver award.
 
 Players work through three escape rooms in the browser. Progress is saved on the device, so there are no accounts.
 
 ## Features
 
 - **Fact or Opinion**: Decide whether a statement is a fact or an opinion in Room 1.
-- **Fake Headlines**: Judge whether a headline is true or fake in Room 2.
-- **Fake News**: Judge whether a news article with an image is real or fake in Room 3.
-- **Scoring**: Lose points for wrong answers and carry each room's remaining points into the total.
+- **Fake Headlines**: Judge single headlines, and find the fake one among three, in Room 2.
+- **Fake News**: Check who published a story and what proof it gives, then judge it in Room 3.
+- **Scoring**: Lose a fixed number of points for each wrong answer, and carry what is left into the total.
+- **Front Page**: Finish with a front page of your own answers, and save it as a picture.
 - **Awards**: Earn an award from Cyberwellness Novice to Cyberwellness Arcane Champion based on the final score.
 - **Tips**: Read a random cyberwellness tip in every room.
 

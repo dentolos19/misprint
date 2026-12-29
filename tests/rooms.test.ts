@@ -2,7 +2,7 @@ import { afterEach, expect, spyOn, test } from "bun:test";
 
 import { answerQuestion, nextQuestion, restoreRoom, ROOMS, saveRoom, scoreAnswer, startRoom } from "#/lib/rooms";
 
-const rules = { maxPenalty: 60, points: 300, questions: 10 };
+const rules = { penalty: 60, points: 300, questions: 10 };
 const random = spyOn(Math, "random");
 
 afterEach(() => {
@@ -13,16 +13,12 @@ test("a correct answer counts and keeps the points", () => {
   expect(scoreAnswer(rules, { count: 3, points: 250 }, true)).toEqual({ count: 4, points: 250, finished: false });
 });
 
-test("a wrong answer costs at most the penalty and does not count", () => {
-  random.mockReturnValue(0);
-  expect(scoreAnswer(rules, { count: 3, points: 250 }, false)).toEqual({ count: 3, points: 250, finished: false });
-  random.mockReturnValue(0.999);
+test("a wrong answer costs the penalty and does not count", () => {
   expect(scoreAnswer(rules, { count: 3, points: 250 }, false)).toEqual({ count: 3, points: 190, finished: false });
 });
 
 test("a room ends at the last correct answer or below 100 points", () => {
   expect(scoreAnswer(rules, { count: 9, points: 120 }, true).finished).toBe(true);
-  random.mockReturnValue(0.999);
   expect(scoreAnswer(rules, { count: 0, points: 160 }, false)).toEqual({ count: 0, points: 100, finished: false });
   expect(scoreAnswer(rules, { count: 0, points: 159 }, false)).toEqual({ count: 0, points: 99, finished: true });
 });
@@ -39,6 +35,19 @@ test("a room shows every question before one returns, and never the same one twi
   }
   expect(new Set(shown.slice(0, questions.length)).size).toBe(questions.length);
   for (let index = 1; index < shown.length; index++) expect(shown[index]).not.toBe(shown[index - 1]);
+});
+
+test("a room takes turns between kinds of questions while it can", () => {
+  random.mockRestore();
+  const mixed = ["one", "two", "three", "THREE", "TWO", "ONE"];
+  const kindOf = (question: string) => question === question.toUpperCase();
+  let room = startRoom(rules, mixed);
+  for (let index = 1; index < mixed.length; index++) {
+    const next = nextQuestion(room, mixed, kindOf);
+    expect(kindOf(next.question)).not.toBe(kindOf(room.question));
+    room = next;
+  }
+  expect(new Set(room.seen).size).toBe(mixed.length);
 });
 
 test("a room with one question repeats it instead of failing", () => {
@@ -60,9 +69,7 @@ test("a second answer to the same question changes nothing", () => {
 
 test("a wrong answer reports the points it cost", () => {
   const room = startRoom(rules, questions);
-  const answered = answerQuestion(rules, { ...room, points: 159 }, false);
-  expect(answered.result?.correct).toBe(false);
-  expect(answered.result?.lost).toBe(159 - answered.points);
+  expect(answerQuestion(rules, room, false).result).toEqual({ correct: false, lost: 60 });
 });
 
 test("every room ends after enough correct answers and keeps its points", () => {
@@ -78,7 +85,6 @@ test("every room ends after enough correct answers and keeps its points", () => 
 });
 
 test("a room remembers each missed question once", () => {
-  random.mockReturnValue(0);
   const room = startRoom(rules, questions);
   const once = answerQuestion(rules, room, false);
   expect(once.missed).toEqual([room.question]);

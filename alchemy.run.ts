@@ -7,14 +7,14 @@ import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-const workerName = "fakerspotter";
+const workerName = "misprint";
 const productionStage = "production";
-const domain = "fakerspotter.dennise.me";
+const domain = "misprint.dennise.me";
 
 /**
- * Derives every resource name from `workerName`: the app Worker is `fakerspotter`. Every other stage appends its own
- * name, so `fakerspotter` becomes `fakerspotter-staging`. Names only allow lowercase letters, digits, and hyphens, so
- * `dev_dennise` becomes `dev-dennise`.
+ * Derives every resource name from `workerName`: the app Worker is `misprint`. Every other stage appends its own name,
+ * so `misprint` becomes `misprint-staging`. Names only allow lowercase letters, digits, and hyphens, so `dev_dennise`
+ * becomes `dev-dennise`.
  */
 const names = Effect.gen(function* () {
   const { stage } = yield* Stack;
@@ -54,7 +54,7 @@ export const App = Cloudflare.Website.Vite(
 );
 
 export default Alchemy.Stack(
-  "FakerSpotter",
+  "Misprint",
   {
     providers: Cloudflare.providers(),
     // The app has no secrets, so the stack reads only the process environment: the Cloudflare credentials and

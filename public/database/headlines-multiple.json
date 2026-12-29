@@ -1,44 +1,56 @@
 [
   {
-    "headlines": {
-      "North Korean cats rounded up and sent south": true,
-      "Kim Jong-un throws dance party to celebrate North Korea missile launch": false,
-      "Australian impostors play official golf tournament in North Korea": false
-    }
+    "headlines": [
+      "North Korean cats rounded up and sent south",
+      "Kim Jong-un throws dance party to celebrate North Korea missile launch",
+      "Australian impostors play official golf tournament in North Korea"
+    ],
+    "fake": "North Korean cats rounded up and sent south",
+    "explanation": "The other two were real headlines. The golfers were real: two Australian amateurs played in a North Korean championship in 2016."
   },
   {
-    "headlines": {
-      "Slovak pensioner opens stuffed animal zoo": false,
-      "Japanese fans say Godzilla is too fat": false,
-      "World’s first hotdog ATM opens in Malaysia": true
-    }
+    "headlines": [
+      "Slovak pensioner opens stuffed animal zoo",
+      "Japanese fans say Godzilla is too fat",
+      "World’s first hotdog ATM opens in Malaysia"
+    ],
+    "fake": "World’s first hotdog ATM opens in Malaysia",
+    "explanation": "The other two were real headlines. The stuffed animal zoo opened in Slovakia in 2013, and its animals are toys."
   },
   {
-    "headlines": {
-      "Crocodile breaks loose on Qantas flight": false,
-      "Wombat grounds flight in Sydney": true,
-      "Skippy causes plane crash": false
-    }
+    "headlines": [
+      "Crocodile breaks loose on Qantas flight",
+      "Wombat grounds flight in Sydney",
+      "Skippy causes plane crash"
+    ],
+    "fake": "Wombat grounds flight in Sydney",
+    "explanation": "The other two were real headlines. The crocodile was real: it got loose in the cargo hold of a flight from Brisbane to Melbourne in 2012."
   },
   {
-    "headlines": {
-      "Scientists create a plant that cannot die": true,
-      "Scientist to create stem cell burger": false,
-      "Scientists create water-activated self-folding straws": false
-    }
+    "headlines": [
+      "Scientists create a plant that cannot die",
+      "Scientist to create stem cell burger",
+      "Scientists create water-activated self-folding straws"
+    ],
+    "fake": "Scientists create a plant that cannot die",
+    "explanation": "The other two were real headlines. The straws were real: researchers in Australia and Hong Kong made a material that rolls up when water touches it."
   },
   {
-    "headlines": {
-      "Flood of caramel unleashed by Brazilian sugar fire": false,
-      "Sea monster washes ashore in New Zealand": false,
-      "Weatherman trapped by avalanche mid-report": true
-    }
+    "headlines": [
+      "Flood of caramel unleashed by Brazilian sugar fire",
+      "Sea monster washes ashore in New Zealand",
+      "Weatherman trapped by avalanche mid-report"
+    ],
+    "fake": "Weatherman trapped by avalanche mid-report",
+    "explanation": "The other two were real headlines. The caramel was real: it was melted sugar from a warehouse fire in 2013."
   },
   {
-    "headlines": {
-      "Trump claimed climate change was a hoax created by China": false,
-      "Trump campaign offered actors $50 to cheer for presidential announcement": false,
-      "Trump Twitter fight with former wrestler Hulk Hogan": true
-    }
+    "headlines": [
+      "Trump claimed climate change was a hoax created by China",
+      "Trump campaign offered actors $50 to cheer for presidential announcement",
+      "Trump Twitter fight with former wrestler Hulk Hogan"
+    ],
+    "fake": "Trump Twitter fight with former wrestler Hulk Hogan",
+    "explanation": "The other two were real headlines. Trump posted the climate change claim on Twitter in 2012."
   }
 ]

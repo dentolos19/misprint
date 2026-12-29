@@ -23,6 +23,8 @@ Object.defineProperty(globalThis, "localStorage", {
   },
 });
 
+const story = (points: number) => ({ answer: "Fact", caught: false, points, text: "a" });
+
 beforeEach(() => {
   items.clear();
   blocked = false;
@@ -41,42 +43,53 @@ test("a new player starts with nothing", () => {
 
 // Players keep their progress only while these keys stay the same.
 test("progress is stored under the published keys", () => {
-  settings.completeRoom(1, 250);
-  settings.completeRoom(2, 200);
+  settings.completeRoom(1, story(250));
+  settings.completeRoom(2, story(200));
   expect(Object.fromEntries(items)).toEqual({
-    "fakerspotter.room1.finished": "true",
-    "fakerspotter.room2.finished": "true",
-    "fakerspotter.score": "450",
+    "misprint.room1.finished": "true",
+    "misprint.room1.story": JSON.stringify(story(250)),
+    "misprint.room2.finished": "true",
+    "misprint.room2.story": JSON.stringify(story(200)),
+    "misprint.score": "450",
   });
   expect(settings.score).toBe(450);
   expect(settings.nextRoom).toBe(3);
 });
 
 test("a completed room adds its points only once", () => {
-  settings.completeRoom(1, 250);
-  settings.completeRoom(1, 300);
+  settings.completeRoom(1, story(250));
+  settings.completeRoom(1, story(300));
   expect(settings.score).toBe(250);
 });
 
 test("a reset returns to the first room with no score", () => {
-  for (const number of [1, 2, 3] as const) settings.completeRoom(number, 100);
+  for (const number of [1, 2, 3] as const) settings.completeRoom(number, story(100));
   expect(settings.nextRoom).toBeUndefined();
   settings.reset();
   expect(settings.score).toBe(0);
   expect(settings.nextRoom).toBe(1);
+  expect(settings.story(1)).toBeUndefined();
+});
+
+test("a finished room keeps its first story, and an unreadable story is ignored", () => {
+  settings.completeRoom(1, story(250));
+  settings.completeRoom(1, { ...story(300), text: "b" });
+  expect(settings.story(1)).toEqual(story(250));
+  items.set("misprint.room1.story", '{"caught":"yes"}');
+  expect(settings.story(1)).toBeUndefined();
 });
 
 test("an unreadable or negative score counts as zero", () => {
-  items.set("fakerspotter.score", "undefined");
+  items.set("misprint.score", "undefined");
   expect(settings.score).toBe(0);
-  items.set("fakerspotter.score", "-50");
+  items.set("misprint.score", "-50");
   expect(settings.score).toBe(0);
 });
 
 test("a player can still play when the browser blocks storage", () => {
   blocked = true;
   expect(settings.nextRoom).toBe(1);
-  settings.completeRoom(1, 250);
+  settings.completeRoom(1, story(250));
   expect(settings.score).toBe(250);
   expect(settings.nextRoom).toBe(2);
   blocked = false;
@@ -88,7 +101,7 @@ const attempt = { count: 1, missed: [], points: 300, question: "a", result: unde
 test("a room in progress is kept until it is finished or reset", () => {
   settings.saveAttempt(1, attempt);
   expect(settings.attempt(1)).toMatchObject({ count: 1, question: "a" });
-  settings.completeRoom(1, 250);
+  settings.completeRoom(1, story(250));
   expect(settings.attempt(1)).toBeUndefined();
   // The same room, still open in another tab.
   settings.saveAttempt(1, attempt);
@@ -101,7 +114,7 @@ test("a room in progress is kept until it is finished or reset", () => {
 
 test("an unreadable room in progress is ignored", () => {
   for (const value of ["{", "null", "5"]) {
-    items.set("fakerspotter.room1.attempt", value);
+    items.set("misprint.room1.attempt", value);
     expect(settings.attempt(1)).toBeUndefined();
   }
 });
@@ -110,7 +123,7 @@ test("a room in progress lasts until the page closes when the browser blocks sto
   blocked = true;
   settings.saveAttempt(1, attempt);
   expect(settings.attempt(1)).toMatchObject({ count: 1 });
-  settings.completeRoom(1, 250);
+  settings.completeRoom(1, story(250));
   expect(settings.attempt(1)).toBeUndefined();
   blocked = false;
   settings.reset();

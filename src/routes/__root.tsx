@@ -1,3 +1,4 @@
+import archivo from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
@@ -11,7 +12,13 @@ export const Route = createRootRoute({
     meta: [{ charSet: "utf-8" }, { name: "viewport", content: "width=device-width, initial-scale=1" }, ...siteMeta],
     links: [
       ...siteLinks,
-      { rel: "preload", as: "font", type: "font/woff2", href: inter, crossOrigin: "anonymous" },
+      ...[inter, archivo].map((href) => ({
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href,
+        crossOrigin: "anonymous" as const,
+      })),
       { rel: "stylesheet", href: styles },
     ],
   }),

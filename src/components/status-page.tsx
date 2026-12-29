@@ -7,6 +7,7 @@ export default function StatusPage({
   children,
   details,
   focusTitle = false,
+  icon,
   stamp,
 }: {
   title: string;
@@ -16,12 +17,14 @@ export default function StatusPage({
   details?: React.ReactNode;
   /** Moves focus to the title, for when this replaces the control that was just used. */
   focusTitle?: boolean;
+  icon?: React.ReactNode;
   stamp?: string;
 }) {
   return (
     <main className={"my-auto py-4 text-center"}>
-      {stamp && <div className={"stamp mb-4"}>{stamp}</div>}
-      <h1 className={"fw-bold"} ref={focusTitle ? focusOnMount : undefined} tabIndex={focusTitle ? -1 : undefined}>
+      {icon && <div className={"mb-3"}>{icon}</div>}
+      {stamp && <div className={"stamp headline mb-4"}>{stamp}</div>}
+      <h1 className={"headline"} ref={focusTitle ? focusOnMount : undefined} tabIndex={focusTitle ? -1 : undefined}>
         {title}
       </h1>
       <div className={"fs-5 mb-4"}>{children}</div>
